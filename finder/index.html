@@ -106,148 +106,49 @@ footer{font-size:14px;color:var(--soft)}footer p+p{margin-top:8px}[hidden]{displ
 <input id="find" type="search" aria-label="사업 이름으로 찾기" placeholder="예: 임차료, 웹툰, 김해시"><div id="src"></div></div></section>
 </main>
 <footer class="band"><div class="in">
-<p>대상, 예산, 공고 월은 중소벤처기업부의 2027년 창업지원사업 통합공고(제2026-693호, 2026년 12월 24일)를 옮겼어요. 한 곳당 받는 금액은 통합공고에 없어서 2026년 공고나 보도 기준이에요. 신청 전에 꼭 사업별 공고를 확인하세요.</p>
-<p>통합공고의 표를 자동으로 나눠 조건을 맞춰 본 결과라 빠지거나 어긋난 것이 있을 수 있어요. 그래서 사업마다 공고에 적힌 대상을 그대로 보여 드려요. 창업기업을 새로 모집하지 않는 사업은 뺐어요.</p>
+<p>대상, 예산, 공고 월은 중소벤처기업부의 2027년 창업지원사업 통합공고(제2026-693호, 2026년 12월 24일)를 옮겼어요. 한 곳당 받는 금액은 2027년 계획이나 보도로 확인된 것만 적고, 나머지는 공고에서 확인하도록 비워 뒀어요. 신청 전에 꼭 사업별 공고를 확인하세요.</p>
+<p>통합공고의 표를 자동으로 나눠 조건을 맞춰 본 결과라 빠지거나 어긋난 것이 있을 수 있어요. 그래서 사업마다 공고에 적힌 대상을 그대로 보여 드려요. 창업기업을 새로 모집하지 않는 사업과 공고 시기가 이미 지난 사업은 뺐어요.</p>
 <p>신청은 <a href="https://www.k-startup.go.kr" target="_blank" rel="noopener">K-Startup</a>과 <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a>, 각 지방정부 누리집에서 해요.</p>
 <p>적은 아이디어는 이 브라우저에만 저장돼요. <span id="ainote" hidden>AI에게 물어보기를 누를 때만 AI로 보내요. </span>1인 창업 뉴스레터 <a href="https://opcweekly.github.io/#join" target="_blank" rel="noopener">OPC Weekly</a>가 만들었고 정부 공식 서비스가 아니에요.</p>
 </div></footer>
 <script>
 /* st: 단계별 자격. 1=가능, 문장=확인 필요, 없으면 불가 (pre 사업자등록 전 / y3 3년 이내 / y7 3년 초과~7년 / y10 7년 초과~10년 / y11 10년 초과)
-   f: 이 분야만 / pf: 잘 맞는 분야 / need: 필수 조건 / ask: 신청 전 확인할 것 / win: 2026년 접수 기간 [월-일,월-일] / basis: 자격 기준 */
+   f: 이 분야만 / pf: 잘 맞는 분야 / need: 필수 조건 / ask: 신청 전 확인할 것 / src: 통합공고 행 번호 / exp·mo: 공고 예정 월
+   2027년 근거가 있는 값만 넣는다. 2026년 공고의 날짜·금액·링크는 넣지 않는다(소라, 2026-12-24). */
 const P=[
-{id:"modoo",n:"모두의 창업",k:"지원금",by:"중소벤처기업부",amt:"활동자금 500만 원 + 사업화 3,000만 원",an:"2027년 계획. 사업화 자금은 자료마다 ‘평균’과 ‘최대’로 달라요",
- d:"아이디어만 있어도 도전할 수 있는 오디션형 사업이에요. 2027년에는 연 2회, 총 2만 명을 뽑을 계획이에요.",
- st:{pre:1,y3:"지금 하는 일과 다른 업종으로 창업하는 경우만 됐어요",y7:"업력 7년 이내이고, 지금과 다른 업종으로 창업하는 경우만 됐어요"},pf:["app","local","consumer","shop","content","tour","social"],w:5,src:0,exp:"2027년 2월 또는 3월",mo:[2,3],
- b27:"4,411억 원",win:[["03-26","05-15"],["08-20","09-17"]],
- l:[["2026년 2차 공고","https://www.k-startup.go.kr/web/contents/bizpbanc-deadline.do?schM=view&pbancSn=178952"],["2차 공고문 PDF","https://www.k-startup.go.kr/afile/fileDownload/SMWLn"],["신청 누리집","https://www.modoo.or.kr/"]]},
-{id:"chogi",n:"초기창업패키지",k:"지원금",by:"중소벤처기업부",amt:"최대 1억 원",an:"2027년 일반형 기준. 마일스톤형은 최대 1억 5,000만 원",
- d:"창업 3년 이내 기업의 제품 개발과 시장 진입을 도와요. 2027년에는 520곳(일반형 400곳)을 뽑아요.",
- st:{y3:1},pf:["app","deep","climate","consumer"],w:5,b27:"469.2억 원",src:16,exp:"2027년 1월",mo:[1],win:[["01-23","02-13"]],
- ask:["처음이라면 일반형. 마일스톤형은 이 사업에서 이미 지원받고 성과를 낸 기업용이에요"],
- l:[["2026년 공고","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117819"],["공고문 HWP","https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000741741&fileSn=0"],["2027년 개편 보도","https://view.asiae.co.kr/article/2026120220551876377"]]},
-{id:"doyak",n:"창업도약패키지",k:"지원금",by:"중소벤처기업부",amt:"최대 2억 원",an:"일반형 기준. 스케일업형은 최대 3억 5,000만 원(2027년 보도)",
- d:"창업 3년을 넘긴 기업이 매출을 키우는 단계에 쓰는 사업화 자금이에요.",
- st:{y7:1,y10:"신산업 분야일 때만 10년까지 됐어요"},pf:["app","deep","climate","consumer"],w:5,b27:"585억 원",src:17,exp:"2027년 1월",mo:[1],win:[["01-23","02-13"]],
- l:[["2026년 공고","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117820"],["2027년 한도 보도","https://www.dhilbo.co.kr/news/articleView.html?idxno=2227"]]},
-{id:"youth",n:"청년창업사관학교",k:"지원금",by:"중소벤처기업부",amt:"최대 1억 원",an:"2026년 기준, 평균 7,000만 원. 총사업비의 70% 이내",
- d:"사업화 자금에 사무 공간, 교육, 코칭이 함께 붙는 청년 전용 과정이에요.",
- st:{pre:"2027년 통합공고에는 ‘창업 3년 이내’로 나와서, 예비창업자도 되는지 확인이 필요해요",y3:1,y7:"딥테크 분야일 때만 7년까지 돼요"},need:{youth:1},pf:["app","deep","climate","consumer"],w:5,src:73,exp:"2027년 3월",mo:[3],b27:"300억 원",
- ask:["2026년 1,025억 원에서 크게 줄어 뽑는 인원도 줄 수 있어요"],win:[["01-30","02-13"]],
- l:[["2026년 공고","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118036"],["사업 안내","https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI035M0.do"],["2027년 예산 보도","https://m.sedaily.com/article/20125903"]]},
-{id:"univ",n:"창업중심대학",k:"지원금",by:"중소벤처기업부",amt:"최대 1억 원",an:"2026년 지역기반 기준, 평균 5,000만 원 안팎",
- d:"가까운 거점 대학을 통해 신청해요. 대학생이 아니어도 되는 유형이 있어요.",
- st:{pre:"2027년 통합공고에는 ‘7년 이내 창업기업’으로만 나와요. 2026년에는 예비창업자도 됐어요",y3:1,y7:1},pf:["app","deep"],w:4,src:56,exp:"2027년 2월",mo:[2],b27:"1,082억 원",win:[["03-03","03-23"]],
- l:[["2026년 지역기반 공고","https://www.venturesquare.net/announcement/1041859"],["2026년 대학발 공고","https://www.venturesquare.net/announcement/1041860"],["사업 안내","https://www.kised.or.kr/menu.es?mid=a10205150000"]]},
-{id:"city",n:"지역창업패키지(창업도시)",k:"지원금",by:"중소벤처기업부",amt:"최대 5억 원",an:"2027년 보도 기준. 이전 기업 5억, 이미 그 지역에 있으면 3억 5,000만 원",
- d:"창업도시에 있거나 옮겨 올 기업에 사업화 자금을 줘요. 지금은 대전, 대구, 광주, 울산이고 여섯 곳이 더 늘어날 계획이에요.",
- st:{y3:1,y7:1,y10:"신산업 분야일 때만 10년까지 돼요"},city:1,pf:["app","deep","climate"],w:4,src:57,exp:"2027년 2월",mo:[2],b27:"1,700억 원",win:[["06-22","07-07"]],
- l:[["2026년 통합공고","https://www.venturesquare.net/announcement/1092541"],["2027년 한도 보도","https://www.vegannews.co.kr/news/article.html?no=420257"]]},
-{id:"re",n:"재도전성공패키지",k:"지원금",by:"중소벤처기업진흥공단",amt:"최대 1억 원",an:"2026년 기준, 평균 6,700만 원",
- d:"폐업해 본 분의 재창업을 도와요. 사업화 자금에 실패 원인 분석과 멘토링이 붙어요.",
- st:{pre:1,y3:1,y7:1},need:{re:1},w:8,src:70,exp:"2027년 1월",mo:[1],b27:"469억 원",win:[["02-11","03-04"]],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1038403"],["지원 금액 보도","https://magazine.hankyung.com/job-joy/article/202602238970d"]]},
-{id:"reschool",n:"재도전성공학교",k:"지원금",by:"중소벤처기업진흥공단",amt:"한도 미공개",an:"2027년 신설",
- d:"초기 재창업자가 실패 원인을 분석하고 사업 모델을 다시 짜고 제품을 검증하는 과정이에요.",
- st:{pre:1,y3:1},need:{re:1},w:7,src:69,exp:"2027년 4월",mo:[4],b27:"595억 원",neu:1,ask:["한 곳당 지원 한도는 공고가 나와야 알 수 있어요"],
- l:[["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]},
-{id:"recheer",n:"재도전응원프로젝트",k:"지원금",by:"중소벤처기업부",amt:"한도 미공개",an:"2027년 신설",
- d:"다시 일어선 우수 재창업기업과 사업전환 선도기업을 도와요.",
- st:{y3:"우수 재창업기업의 기준은 공고에서 확인하세요",y7:"우수 재창업기업의 기준은 공고에서 확인하세요",y10:"우수 재창업기업의 기준은 공고에서 확인하세요"},need:{re:1},w:6,src:71,exp:"2027년 4월",mo:[4],b27:"334억 원",neu:1,
- l:[["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]},
-{id:"reloan",n:"재창업자금",k:"융자",by:"중소벤처기업진흥공단",amt:"운전자금 연 5억 원까지",an:"2026년 기준 한도. 심사로 정해지고 갚아야 해요",
- d:"폐업 후 다시 창업한 기업에 빌려주는 정책자금이에요.",st:{pre:1,y3:1,y7:1},need:{re:1},w:3,b27:"1,200억 원",src:101,exp:"2026년 12월 융자계획 공고",
- l:[["2026년 지원사업 책자 PDF","https://files-scs.pstatic.net/2026/01/22/MI9c5uEwIF/[%EA%B3%B5%EA%B0%9C]%20(1%EA%B6%8C%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EB%B6%80%ED%8E%B8)%202026%EB%85%84%EB%8F%84%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85.pdf"]]},
-{id:"career",n:"경력창업지원",k:"지원금",by:"중소벤처기업부",amt:"한도 미공개",an:"2027년 신설",
- d:"기술 경력이 긴 창업자에게 공간과 사업화 지원을 묶어 줘요.",
- st:{pre:"‘고경력 창업기업’의 기준이 아직 안 나왔어요",y3:"‘고경력 창업기업’의 기준이 아직 안 나왔어요",y7:"‘고경력 창업기업’의 기준이 아직 안 나왔어요"},need:{career:1},pf:["app","deep"],w:6,src:77,ask:["1월에는 운영을 맡을 주관기관부터 뽑아요. 창업자 모집은 그다음이에요"],b27:"166.2억 원",neu:1,
- l:[["2027년 예산 정리","https://www.k-startup.ai/blog/startup-support-2027"]]},
-{id:"dips",n:"초격차 스타트업 프로젝트",k:"지원금",by:"중소벤처기업부",amt:"연 최대 2억 원",an:"민간 안내 기준, 3년 최대 6억 원. 자부담이 있어요",
- d:"AI, 로봇, 바이오, 반도체, 우주 같은 신산업에서 자체 원천기술을 가진 기업용이에요.",
- st:{y3:1,y7:1,y10:1},f:["deep"],w:5,src:46,exp:"2027년 1월",mo:[1],b27:"1,563억 원",ask:["특허나 검증 데이터처럼 원천기술 근거가 필요해요. AI API를 연결한 서비스만으로는 어려워요"],win:[["01-01","01-23"]],wn:"2025년 12월 29일부터 받았어요",
- l:[["사업 안내","https://biz.dima.tools/program/super-gap-startup"],["2026년 접수 기간 정리","https://docshunt.ai/guides/startup-integrated-notice"]]},
-{id:"didim",n:"창업성장기술개발(디딤돌 등)",k:"연구개발",by:"중소벤처기업부",amt:"최대 2억 원",an:"2026년 디딤돌 기준. 개발비의 75% 이내, 최대 1년 6개월",
- d:"새 기술이나 제품을 개발하는 데 쓰는 자금이에요. 중기부 연구개발 지원을 처음 받는 기업이 대상이에요.",
- st:{y3:1,y7:1,y10:"신산업 분야일 때만 됐어요"},f:["deep","app","climate"],w:4,b27:"1,306억 원",src:99,exp:"2027년 3월(성장연계), 5월(사전기획)",mo:[3,5],ask:["매출 20억 원 미만, 개발비의 25% 이상은 직접 부담","단순 외주 제작이 아니라 ‘개발할 기술’이 있어야 해요"],win:[["01-06","01-23"],["04-09","04-29"]],
- l:[["2026년 1차 공고문 PDF","https://files-scs.pstatic.net/2026/01/05/v9QGcf1Yza/2.%20(%EA%B3%B5%EA%B3%A0_%EC%A0%9C2025-654%ED%98%B8)_2026%EB%85%84%EB%8F%84_%EC%B0%BD%EC%97%85%EC%84%B1%EC%9E%A5%EA%B8%B0%EC%88%A0%EA%B0%9C%EB%B0%9C%EC%82%AC%EC%97%85(%EB%94%94%EB%94%A4%EB%8F%8C)_%EC%A0%9C1%EC%B0%A8_%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D_%EA%B3%B5%EA%B3%A0.pdf"],["2026년 3차 공고","https://thevc.kr/grants/0bc3e8836236b4bbe5b2ee1f"]]},
-{id:"tips",n:"팁스(TIPS)",k:"연구개발",by:"중소벤처기업부",amt:"최대 8억 원",an:"2026년 일반 트랙, 최대 2년. 딥테크 트랙은 최대 15억 원",
- d:"민간 운영사가 먼저 투자하고 추천하면 정부가 연구개발비를 붙여 줘요.",
- st:{y3:1,y7:1,y10:"신산업 분야일 때만 됐어요"},f:["deep","app","climate"],need:{invest:1},w:5,src:100,mo:[1],b27:"6,699억 원",exp:"2027년 1월",ask:["운영사의 투자와 추천이 먼저 있어야 해요"],
- l:[["2026년 지원사업 책자 PDF","https://files-scs.pstatic.net/2026/01/22/MI9c5uEwIF/[%EA%B3%B5%EA%B0%9C]%20(1%EA%B6%8C%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EB%B6%80%ED%8E%B8)%202026%EB%85%84%EB%8F%84%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85.pdf"],["절차 안내","https://www.swp.io.kr/guide/tips-program.html"]]},
-{id:"grow",n:"신성장 분야 혁신기업 육성",k:"컨설팅",by:"중소벤처기업부",amt:"컨설팅 3,000만 원 상당",an:"현금이 아니라 컨설팅과 다른 사업 우대. 최대 5년",
- d:"신안보(AI·로봇 등), 제약바이오, 기후테크, K-소비재 기업 300곳을 뽑아요.",
- st:{y3:"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요",y7:"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요",y10:"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요",y11:"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요"},f:["deep","climate","consumer"],w:4,b27:"100억 원",end:"2026-12-30",endt:"18시",
- l:[["모집공고 정리","https://startupcompass.kr/n-mss-new-growth-innovative-companies-2027"],["보도","https://www.sentv.co.kr/article/view/sentv202612070209"]]},
-{id:"yloan",n:"청년전용창업자금",k:"융자",by:"중소벤처기업진흥공단",amt:"최대 1억 원, 연 2.5%",an:"2026년 기준. 제조업 등은 2억 원. 갚아야 하는 돈이에요",
- d:"청년 창업자에게 낮은 고정금리로 빌려주는 정책자금이에요.",
- st:{pre:1,y3:"업력 3년 미만이어야 해요"},need:{youth:1},w:2,ask:["소상공인은 중점지원분야가 아니면 원칙적으로 제외였어요"],exp:"2026년 12월 융자계획 공고",
- l:[["2026년 융자계획 공고","https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000116941"],["조건 정리","https://jiwonzip.kr/grant/cheongnyeon-changeop-jageum/"]]},
-{id:"loan",n:"창업기업지원자금(창업기반지원)",k:"융자",by:"중소벤처기업진흥공단",amt:"운전자금 연 5억 원까지",an:"2026년 기준 한도. 심사로 정해지고 갚아야 해요",
- d:"예비창업자와 업력 7년 미만 기업에 빌려주는 정책자금이에요.",st:{pre:1,y3:1,y7:1,y10:"신산업 분야일 때만 됐어요"},w:1,b27:"1조 6,898억 원",src:103,exp:"2026년 12월 융자계획 공고",
- l:[["2026년 지원사업 책자 PDF","https://files-scs.pstatic.net/2026/01/22/MI9c5uEwIF/[%EA%B3%B5%EA%B0%9C]%20(1%EA%B6%8C%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%EB%B6%80%ED%8E%B8)%202026%EB%85%84%EB%8F%84%20%EC%A4%91%EC%86%8C%EB%B2%A4%EC%B2%98%EA%B8%B0%EC%97%85%20%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85.pdf"]]},
-{id:"solo",n:"1인 창조기업 지원센터",k:"공간·교육",by:"중소벤처기업부·지자체",amt:"사무 공간, 멘토링",an:"현금 지원이 아니에요. 비용과 혜택은 센터마다 달라요",
- d:"혼자 일하는 창업자에게 사무 공간과 교육, 전문가 멘토링을 줘요. 전국 센터가 따로 모집해요.",
- st:{pre:1,y3:1,y7:1},pf:["app","content"],w:3,always:"센터마다 수시로 모집",ask:["1인 창조기업으로 인정되는 업종인지 확인하세요"],
- l:[["인천 센터 공고(자격 예시)","https://www.incheon.go.kr/job/JOB040301/3047375"],["대전 센터 공고","https://www.venturesquare.net/announcement/1042628"],["안양 센터 공고","https://www.venturesquare.net/announcement/1078921"]]},
-{id:"tourpre",n:"예비관광벤처",k:"지원금",by:"한국관광공사",amt:"3,000만~7,000만 원",an:"2026년(제18회) 기준",
- d:"관광 아이디어로 창업을 준비하는 분에게 자금과 멘토링, 투자 유치를 지원해요.",st:{pre:1},f:["tour"],w:8,src:30,b27:"81억 9,400만 원(세 유형 합계)",exp:"2027년 2월",mo:[2],win:[["04-29","05-15"]],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1079264"]]},
-{id:"tour3",n:"초기관광벤처",k:"지원금",by:"한국관광공사",amt:"4,000만~8,000만 원",an:"2026년(제18회) 기준. 평가에 따라 차등",
- d:"업력 3년 이내 관광 기업의 사업화 자금이에요.",st:{y3:1},f:["tour"],w:8,src:30,b27:"81억 9,400만 원(세 유형 합계)",exp:"2027년 2월",mo:[2],win:[["04-29","05-15"]],l:[["2026년 공고","https://www.venturesquare.net/announcement/1079265"]]},
-{id:"tour7",n:"성장관광벤처",k:"지원금",by:"한국관광공사",amt:"5,000만~1억 원",an:"2026년(제18회) 기준. 평가에 따라 차등",
- d:"창업 3~7년 관광 기업의 성장을 도와요.",st:{y7:1},f:["tour"],w:8,src:30,b27:"81억 9,400만 원(세 유형 합계)",exp:"2027년 2월",mo:[2],win:[["04-29","05-15"]],l:[["2026년 공고","https://www.venturesquare.net/announcement/1079266"]]},
-{id:"cac",n:"콘텐츠 액셀러레이터 연계지원",k:"지원금",by:"한국콘텐츠진흥원",amt:"최대 9,000만 원",an:"2026년 기준. 자부담 10% 이상(현금)",
- d:"콘텐츠 스타트업에 사업화 자금과 전문 보육을 함께 줘요. 18곳 안팎을 뽑았어요.",st:{y3:1,y7:1},f:["content"],w:7,win:[["03-20","04-08"]],l:[["2026년 공고","https://www.kocca.kr/shortUrl/tDCq"]]},
-{id:"coi",n:"콘텐츠 오픈이노베이션",k:"지원금",by:"한국콘텐츠진흥원",amt:"최대 6,800만 원",an:"2026년 기준. 자부담 10% 이상(현금)",
- d:"큰 기업과 함께 콘텐츠 사업을 검증해요. 12곳을 뽑았어요.",st:{y7:"법인사업자이고 시제품이 있어야 해요"},f:["content"],w:6,win:[["03-20","04-08"]],l:[["2026년 공고","https://www.kocca.kr/shortUrl/uDCq"]]},
-{id:"cinv",n:"콘텐츠 투자연계 창업도약",k:"지원금",by:"한국콘텐츠진흥원",amt:"최대 1억 8,000만 원",an:"2026년 기준. 자부담 10% 이상(현금)",
- d:"단일 투자 4억 원 이상을 받았거나 심사 중인 콘텐츠 법인용이에요.",st:{y3:"법인이어야 해요",y7:"법인이어야 해요"},f:["content"],need:{invest:1},w:6,win:[["03-20","04-08"]],l:[["2026년 공고","https://www.kocca.kr/shortUrl/Z4Bq"]]},
-{id:"artpre",n:"예술분야 예비창업 프로그램",k:"컨설팅",by:"예술경영지원센터 사업",amt:"500만 원 상당",an:"2026년 기준. 고객·시장 검증 비용을 간접 지원",
- d:"예술 분야에서 창업을 준비하거나 막 시작한 분의 시장 검증과 멘토링을 도와요.",st:{pre:1,y3:"업력 3년 미만이어야 해요"},f:["art"],w:7,win:[["07-27","08-10"]],l:[["2026년 공고","https://www.venturesquare.net/announcement/1104074"]]},
-{id:"art3",n:"예술분야 초기창업 지원",k:"지원금",by:"예술경영지원센터",amt:"3,000만~6,000만 원",an:"2026년 기준. 자부담 20%",
- d:"예술 분야 창업기업의 사업화 자금이에요.",st:{y3:1},f:["art"],w:6,src:26,b27:"65억 1,900만 원(유형 합계)",exp:"2027년 1월",mo:[1],win:[["02-09","03-09"]],l:[["2026년 공고","https://www.venturesquare.net/announcement/1039720"]]},
-{id:"art7",n:"예술분야 창업도약 지원",k:"지원금",by:"예술경영지원센터",amt:"6,000만~1억 원",an:"2026년 기준",
- d:"업력 3~7년 예술 분야 기업의 사업화 자금이에요.",st:{y7:1},f:["art"],w:7,src:26,b27:"65억 1,900만 원(유형 합계)",exp:"2027년 1월",mo:[1],win:[["02-09","03-09"]],l:[["2026년 공고","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118429"]]},
-{id:"agripre",n:"농식품 벤처육성(예비창업자)",k:"지원금",by:"한국농업기술진흥원",amt:"금액 공고 확인",an:"안내 페이지에 금액이 없어요",
- d:"농식품·농산업 기술로 1년 안에 창업할 분에게 사업화 자금을 줘요.",st:{pre:1},f:["agri"],w:8,src:75,b27:"114억 원(유형 합계)",exp:"2027년 1월",mo:[1],win:[["01-21","02-23"]],l:[["2026년 공고","https://www.venturesquare.net/announcement/1035139"]]},
-{id:"agri5",n:"농식품 벤처육성(창업기업)",k:"지원금",by:"한국농업기술진흥원",amt:"금액 공고 확인",an:"안내 페이지에 금액이 없어요",
- d:"농식품·농산업 기술 기업의 사업화를 도와요. 첨단기술 유형은 7년까지 받았어요.",st:{y3:1,y7:"창업 5년이 안 됐거나, 첨단기술 유형(7년까지)이어야 해요"},f:["agri"],w:8,src:75,b27:"114억 원(유형 합계)",exp:"2027년 1월",mo:[1],win:[["01-21","02-23"]],l:[["2026년 창업기업 공고","https://www.venturesquare.net/announcement/1035140"],["2026년 첨단기술 공고","https://www.venturesquare.net/announcement/1035141"]]},
-{id:"farm",n:"청년농업인 영농정착지원",k:"지원금",by:"농림축산식품부",amt:"월 최대 110만 원",an:"2026년 기준, 최대 3년",
- d:"직접 농사를 짓는 청년에게 매달 정착 자금을 줘요.",st:{pre:"직접 농사를 지을 계획이어야 해요",y3:"직접 농사를 짓는 경영주이고 영농 3년 이하여야 해요"},f:["agri"],need:{youth:1},w:4,ask:["소득 기준과 거주지 조건이 있어요"],win:[["11-05","12-11"]],wn:"2026년 사업은 2025년 11월에 받았어요",
- l:[["2026년 시행지침 PDF","https://www.goesan.go.kr/DATA/bbs/190/B92F8A91-F4ED-8B38-3CF6-5BF66C2B346F.pdf"],["강릉시 안내","https://www.gn.go.kr/farm/contents.do?key=6298"]]},
-{id:"social",n:"사회적기업 창업지원",k:"지원금",by:"고용노동부",amt:"최대 8,000만 원",an:"2026년 초기창업형 기준, 평균 5,000만 원",
- d:"사회문제를 풀면서 돈도 버는 사업을 준비하는 팀을 도와요.",st:{pre:1,y3:1,y7:"초기창업형은 5년 이내, 그 뒤는 인증전환형(법인, 최대 3,000만 원)이에요"},f:["social"],w:8,src:21,exp:"2027년 1~2월",mo:[1,2],b27:"240억 원",win:[["03-31","04-17"]],
- l:[["2026년 서울권역 공고","https://www.venturesquare.net/announcement/1074241"],["모집 보도","https://www.heraldk.com/article/2026040513000044071"]]},
-{id:"women",n:"여성창업경진대회",k:"상금",by:"여성기업종합지원센터",amt:"대상 2,000만 원",an:"2026년(제27회) 기준, 44팀에 총 1억 1,000만 원",
- d:"여성 창업팀 경진대회예요. 상위 팀은 ‘도전! K-스타트업’ 본선에 나갈 수 있어요.",st:{pre:1,y3:1,y7:"창업 7년 미만이어야 해요"},need:{woman:1},w:6,src:9,exp:"2027년 3월",mo:[3],win:[["03-23","04-16"]],ask:["사전교육 수료증을 같이 내야 했어요"],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1049189"],["모집공고문 PDF","https://grant-documents.thevc.kr/294858_%5B%EB%B6%99%EC%9E%841%5D(%EC%88%98%EC%A0%95)%E3%80%8C2026%EB%85%84%EC%A0%9C27%ED%9A%8C%EC%97%AC%EC%84%B1%EC%B0%BD%EC%97%85%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C%E3%80%8D%EC%B0%B8%EA%B0%80%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf"]]},
-{id:"local",n:"소상공인 도약 지원(로컬·강한 소상공인)",k:"지원금",by:"소상공인시장진흥공단",amt:"최대 5,000만 원",an:"2026년 로컬기업 유형. 강한 소상공인은 최대 1억 원(제주권 보도 기준)",
- d:"지역의 자연, 음식, 문화를 사업으로 만드는 소상공인이나 브랜드로 키우려는 가게를 도와요.",st:{y3:"소상공인이고 지금 영업 중이어야 해요",y7:"소상공인이고 지금 영업 중이어야 해요",y10:"소상공인이고 지금 영업 중이어야 해요",y11:"소상공인이고 지금 영업 중이어야 해요"},f:["local","shop","consumer","tour"],w:6,win:[["04-01","04-24"]],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1071502"],["금액 보도","https://www.fnnews.com/news/202604281328400852"]]},
-{id:"kso",n:"글로벌 소상공인 육성",k:"지원금",by:"소상공인시장진흥공단",amt:"최대 1억 원",an:"2026년 기준, 평가에 따라 차등",
- d:"해외로 나가려는 소상공인 100곳 안팎을 도와요.",st:Object.fromEntries(["y3","y7","y10","y11"].map(s=>[s,"수출 3만 달러 이상, 또는 로컬크리에이터·강한 소상공인 같은 이전 지원 이력이 필요해요"])),f:["consumer","shop","local"],w:3,win:[["04-20","05-15"]],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1079267"],["모집공고문 PDF","https://hoyjckszljqxplxxpzcl.supabase.co/storage/v1/object/public/program-attachments/crawl/kstartup/94/948ed4958a6578cf9aadb30f7af1fa3bd449faf039edadde2148b31748531182.pdf"]]},
-{id:"hope",n:"희망리턴패키지 재기사업화",k:"지원금",by:"소상공인시장진흥공단",amt:"최대 2,000만 원",an:"2026년 기준",
- d:"경영이 어렵거나 폐업 후 다시 창업하려는 소상공인을 도와요. 1:1 멘토링이 함께 붙어요.",st:Object.fromEntries(["pre","y3","y7","y10","y11"].map(s=>[s,"소상공인이었거나 지금 소상공인이어야 해요"])),need:{re:1},pf:["shop","consumer","local"],w:5,win:[["01-30","02-27"]],
- ask:["2027년 재창업 유형은 2026년 12월 23일 마감으로 안내됐어요. 추가 모집을 확인하세요"],
- l:[["2026년 모집 보도","https://www.dhilbo.co.kr/news/articleView.html?idxno=367"]]},
-{id:"seoul",n:"넥스트로컬(서울 청년)",k:"지원금",by:"서울시",amt:"최대 2,000만 원",an:"2026년(8기) 사업화 단계. 후속 우수팀은 최대 5,000만 원",
- d:"서울 청년이 다른 지역의 자원으로 창업하도록 조사비와 사업비를 단계별로 줘요.",st:{pre:1,y3:1,y7:1},f:["local","tour","agri"],need:{youth:1},seoul:1,w:6,src:350,exp:"2027년 3월",mo:[3],win:[["04-30","05-26"]],
- l:[["2026년 공고","https://www.venturesquare.net/announcement/1079414"]]},
-{id:"insure",n:"청년 창업 안심보험",k:"보험",by:"중소벤처기업부",amt:"보험료 60~80% 지원",an:"2027년 신설 추진. 시행일은 아직 안 나왔어요",
- d:"아프거나 아이를 낳아 쉴 때, 어쩔 수 없이 폐업할 때 보험금을 받는 정책보험이에요.",st:{y3:"소상공인이어야 해요",y7:"창업 5년 미만 소상공인이어야 해요"},need:{youth:1},w:1,b27:"300억 원",neu:1,
- l:[["보도","https://biz.sbs.co.kr/amp/article/20000345431"],["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]},
+{"id":"modoo","n":"모두의 창업","k":"지원금","by":"중소벤처기업부","amt":"활동자금 500만 원 + 사업화 3,000만 원","an":"2027년 계획. 사업화 자금은 자료마다 ‘평균’과 ‘최대’로 달라요","d":"아이디어만 있어도 도전할 수 있는 오디션형 사업이에요. 2027년에는 연 2회, 총 2만 명을 뽑을 계획이에요.","st":{"pre":1,"y3":"지금 하는 일과 다른 업종으로 창업하는 경우만 돼요","y7":"지금 하는 일과 다른 업종으로 창업하는 경우만 돼요","y10":"지금 하는 일과 다른 업종으로 창업하는 경우만 돼요","y11":"지금 하는 일과 다른 업종으로 창업하는 경우만 돼요"},"pf":["app","local","consumer","shop","content","tour","social"],"w":5,"src":0,"exp":"2027년 2월 또는 3월","mo":[2,3],"b27":"4,411억 원","l":[["신청 누리집","https://www.modoo.or.kr/"]]},
+{"id":"chogi","n":"초기창업패키지","k":"지원금","by":"중소벤처기업부","amt":"최대 1억 원","an":"2027년 일반형 기준. 마일스톤형은 최대 1억 5,000만 원","d":"창업 3년 이내 기업의 제품 개발과 시장 진입을 도와요. 2027년에는 520곳(일반형 400곳)을 뽑아요.","st":{"y3":1},"pf":["app","deep","climate","consumer"],"w":5,"b27":"469.2억 원","src":16,"exp":"2027년 1월","mo":[1],"ask":["처음이라면 일반형. 마일스톤형은 이 사업에서 이미 지원받고 성과를 낸 기업용이에요"],"l":[["2027년 개편 보도","https://view.asiae.co.kr/article/2026120220551876377"]]},
+{"id":"doyak","n":"창업도약패키지","k":"지원금","by":"중소벤처기업부","amt":"최대 2억 원","an":"일반형 기준. 스케일업형은 최대 3억 5,000만 원(2027년 보도)","d":"창업 3년을 넘긴 기업이 매출을 키우는 단계에 쓰는 사업화 자금이에요.","st":{"y7":1},"pf":["app","deep","climate","consumer"],"w":5,"b27":"585억 원","src":17,"exp":"2027년 1월","mo":[1],"l":[["2027년 한도 보도","https://www.dhilbo.co.kr/news/articleView.html?idxno=2227"]]},
+{"id":"youth","n":"청년창업사관학교","k":"지원금","by":"중소벤처기업부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"사업화 자금에 사무 공간, 교육, 코칭이 함께 붙는 청년 전용 과정이에요.","st":{"pre":"2027년 통합공고에는 ‘창업 3년 이내’로 나와서, 예비창업자도 되는지 확인이 필요해요","y3":1,"y7":"딥테크 분야일 때만 7년까지 돼요"},"need":{"youth":1},"pf":["app","deep","climate","consumer"],"w":5,"src":73,"exp":"2027년 3월","mo":[3],"b27":"300억 원","l":[["사업 안내","https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI035M0.do"],["2027년 예산 보도","https://m.sedaily.com/article/20125903"]]},
+{"id":"univ","n":"창업중심대학","k":"지원금","by":"중소벤처기업부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"가까운 거점 대학을 통해 신청해요. 대학생이 아니어도 되는 유형이 있어요.","st":{"pre":"2027년 통합공고에는 ‘7년 이내 창업기업’으로만 나와요. 예비창업자도 되는지 확인하세요","y3":1,"y7":1},"pf":["app","deep"],"w":4,"src":56,"exp":"2027년 2월","mo":[2],"b27":"1,082억 원","l":[["사업 안내","https://www.kised.or.kr/menu.es?mid=a10205150000"]]},
+{"id":"city","n":"지역창업패키지(창업도시)","k":"지원금","by":"중소벤처기업부","amt":"최대 5억 원","an":"2027년 보도 기준. 이전 기업 5억, 이미 그 지역에 있으면 3억 5,000만 원","d":"창업도시에 있거나 옮겨 올 기업에 사업화 자금을 줘요. 지금은 대전, 대구, 광주, 울산이고 여섯 곳이 더 늘어날 계획이에요.","st":{"y3":1,"y7":1,"y10":"신산업 분야일 때만 10년까지 돼요"},"city":1,"pf":["app","deep","climate"],"w":4,"src":57,"exp":"2027년 2월","mo":[2],"b27":"1,700억 원","l":[["2027년 한도 보도","https://www.vegannews.co.kr/news/article.html?no=420257"]]},
+{"id":"re","n":"재도전성공패키지","k":"지원금","by":"중소벤처기업진흥공단","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"폐업해 본 분의 재창업을 도와요. 사업화 자금에 실패 원인 분석과 멘토링이 붙어요.","st":{"pre":"2027년 통합공고에는 ‘7년 이내 재창업자’로만 나와요. 다시 창업하기 전에도 되는지 확인하세요","y3":1,"y7":1},"need":{"re":1},"w":8,"src":70,"exp":"2027년 1월","mo":[1],"b27":"469억 원","l":[]},
+{"id":"reschool","n":"재도전성공학교","k":"지원금","by":"중소벤처기업진흥공단","amt":"한도 미공개","an":"2027년 신설","d":"초기 재창업자가 실패 원인을 분석하고 사업 모델을 다시 짜고 제품을 검증하는 과정이에요.","st":{"pre":1,"y3":1},"need":{"re":1},"w":7,"src":69,"exp":"2027년 4월","mo":[4],"b27":"595억 원","neu":1,"ask":["한 곳당 지원 한도는 공고가 나와야 알 수 있어요"],"l":[["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]},
+{"id":"recheer","n":"재도전응원프로젝트","k":"지원금","by":"중소벤처기업부","amt":"한도 미공개","an":"2027년 신설","d":"다시 일어선 우수 재창업기업과 사업전환 선도기업을 도와요.","st":{"y3":"우수 재창업기업의 기준은 공고에서 확인하세요","y7":"우수 재창업기업의 기준은 공고에서 확인하세요","y10":"우수 재창업기업의 기준은 공고에서 확인하세요"},"need":{"re":1},"w":6,"src":71,"exp":"2027년 4월","mo":[4],"b27":"334억 원","neu":1,"l":[["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]},
+{"id":"reloan","n":"재창업자금","k":"융자","by":"중소벤처기업진흥공단","amt":"대출 한도는 공고에서 확인","an":"빌리는 돈이라 갚아야 해요","d":"폐업 후 다시 창업한 기업에 빌려주는 정책자금이에요.","st":{"pre":1,"y3":1,"y7":1},"need":{"re":1},"w":3,"b27":"1,200억 원","src":101,"exp":"2027년 융자계획 공고","l":[],"wn":"통합공고에는 2026년 12월에 공고한다고 나와요"},
+{"id":"career","n":"경력창업지원","k":"지원금","by":"중소벤처기업부","amt":"한도 미공개","an":"2027년 신설","d":"기술 경력이 긴 창업자에게 공간과 사업화 지원을 묶어 줘요.","st":{"pre":"‘고경력 창업기업’의 기준이 아직 안 나왔어요","y3":"‘고경력 창업기업’의 기준이 아직 안 나왔어요","y7":"‘고경력 창업기업’의 기준이 아직 안 나왔어요"},"need":{"career":1},"pf":["app","deep"],"w":6,"src":77,"ask":["1월에는 운영을 맡을 주관기관부터 뽑아요. 창업자 모집은 그다음이에요"],"b27":"166.2억 원","neu":1,"l":[["2027년 예산 정리","https://www.k-startup.ai/blog/startup-support-2027"]]},
+{"id":"dips","n":"초격차 스타트업 프로젝트","k":"지원금","by":"중소벤처기업부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"AI, 로봇, 바이오, 반도체, 우주 같은 신산업에서 자체 원천기술을 가진 기업용이에요.","st":{"y3":1,"y7":1,"y10":1},"f":["deep"],"w":5,"src":46,"exp":"2027년 1월","mo":[1],"b27":"1,563억 원","ask":["특허나 검증 데이터처럼 원천기술 근거가 필요해요. AI API를 연결한 서비스만으로는 어려워요"],"l":[]},
+{"id":"didim","n":"창업성장기술개발","k":"연구개발","by":"중소벤처기업부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"새 기술이나 제품을 개발하는 데 쓰는 자금이에요.","st":{"y3":1,"y7":1,"y10":"신산업 분야일 때만 10년까지 돼요"},"f":["deep","app","climate"],"w":4,"b27":"1,306억 원","src":99,"exp":"2027년 3월(성장연계), 5월(사전기획)","mo":[3,5],"ask":["최근 매출이 20억 원 미만이어야 해요","단순 외주 제작이 아니라 ‘개발할 기술’이 있어야 해요"],"l":[]},
+{"id":"tips","n":"팁스(TIPS)","k":"연구개발","by":"중소벤처기업부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"민간 운영사가 먼저 투자하고 추천하면 정부가 연구개발비를 붙여 줘요.","st":{"y3":1,"y7":1,"y10":"신산업 분야일 때만 10년까지 돼요"},"f":["deep","app","climate"],"need":{"invest":1},"w":5,"src":100,"mo":[1],"b27":"6,699억 원","exp":"2027년 1월","ask":["운영사의 투자와 추천이 먼저 있어야 해요"],"l":[["절차 안내","https://www.swp.io.kr/guide/tips-program.html"]]},
+{"id":"grow","n":"신성장 분야 혁신기업 육성","k":"컨설팅","by":"중소벤처기업부","amt":"컨설팅 3,000만 원 상당","an":"현금이 아니라 컨설팅과 다른 사업 우대. 최대 5년","d":"신안보(AI·로봇 등), 제약바이오, 기후테크, K-소비재 기업 300곳을 뽑아요.","st":{"y3":"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요","y7":"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요","y10":"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요","y11":"최근 3년 연평균 5% 이상 성장했거나 AI 기업평가 기준을 채워야 해요"},"f":["deep","climate","consumer"],"w":4,"b27":"100억 원","end":"2026-12-30","endt":"18시","l":[["모집공고 정리","https://startupcompass.kr/n-mss-new-growth-innovative-companies-2027"],["보도","https://www.sentv.co.kr/article/view/sentv202612070209"]]},
+{"id":"loan","n":"창업기업지원자금(창업기반지원)","k":"융자","by":"중소벤처기업진흥공단","amt":"대출 한도는 공고에서 확인","an":"빌리는 돈이라 갚아야 해요","d":"예비창업자와 업력 7년 미만 기업에 빌려주는 정책자금이에요.","st":{"pre":1,"y3":1,"y7":1,"y10":"신산업 분야일 때만 10년까지 돼요"},"w":1,"b27":"1조 6,898억 원","src":103,"exp":"2027년 융자계획 공고","l":[],"wn":"통합공고에는 2026년 12월에 공고한다고 나와요"},
+{"id":"solo","n":"1인 창조기업 지원센터","k":"공간·교육","by":"중소벤처기업부·지자체","amt":"사무 공간, 멘토링","an":"현금 지원이 아니에요. 비용과 혜택은 센터마다 달라요","d":"혼자 일하는 창업자에게 사무 공간과 교육, 전문가 멘토링을 줘요. 전국 센터가 따로 모집해요.","st":{"pre":1,"y3":1,"y7":1},"pf":["app","content"],"w":3,"always":"센터마다 수시로 모집","ask":["1인 창조기업으로 인정되는 업종인지 확인하세요"],"l":[["K-Startup에서 모집 중인 센터 찾기","https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do"]]},
+{"id":"tourpre","n":"예비관광벤처","k":"지원금","by":"한국관광공사","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"관광 아이디어로 창업을 준비하는 분에게 자금과 멘토링, 투자 유치를 지원해요.","st":{"pre":1},"f":["tour"],"w":8,"src":30,"b27":"81억 9,400만 원(세 유형 합계)","exp":"2027년 2월","mo":[2],"l":[]},
+{"id":"tour3","n":"초기관광벤처","k":"지원금","by":"한국관광공사","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"업력 3년 이내 관광 기업의 사업화 자금이에요.","st":{"y3":1},"f":["tour"],"w":8,"src":30,"b27":"81억 9,400만 원(세 유형 합계)","exp":"2027년 2월","mo":[2],"l":[]},
+{"id":"tour7","n":"성장관광벤처","k":"지원금","by":"한국관광공사","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"창업 3~7년 관광 기업의 성장을 도와요.","st":{"y7":1},"f":["tour"],"w":8,"src":30,"b27":"81억 9,400만 원(세 유형 합계)","exp":"2027년 2월","mo":[2],"l":[]},
+{"id":"art3","n":"예술기업 지원","k":"지원금","by":"예술경영지원센터","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"업력 7년 이내 예술 분야 기업의 사업화 자금이에요. 교육과 컨설팅이 함께 붙어요.","st":{"y3":1,"y7":1},"f":["art"],"w":6,"src":26,"b27":"65억 1,900만 원","exp":"2027년 1월","mo":[1],"l":[]},
+{"id":"agripre","n":"농식품 벤처육성지원","k":"지원금","by":"한국농업기술진흥원","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"농식품 분야 예비창업자와 창업기업에 사업화 자금을 줘요.","st":{"pre":1,"y3":1,"y7":"업력 기준은 공고에서 확인하세요"},"f":["agri"],"w":8,"src":75,"b27":"114억 원","exp":"2027년 1월","mo":[1],"l":[]},
+{"id":"social","n":"사회적기업 창업지원","k":"지원금","by":"고용노동부","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"사회문제를 풀면서 돈도 버는 사업을 준비하는 팀을 도와요.","st":{"pre":1,"y3":1,"y7":"창업 5년을 넘겼다면 법인이어야 해요","y10":"법인이어야 해요","y11":"법인이어야 해요"},"f":["social"],"w":8,"src":21,"exp":"2027년 1~2월","mo":[1,2],"b27":"240억 원","l":[]},
+{"id":"women","n":"여성창업경진대회","k":"상금","by":"여성기업종합지원센터","amt":"상금은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"여성 창업팀 경진대회예요.","st":{"pre":1,"y3":1,"y7":"업력 기준은 공고에서 확인하세요"},"need":{"woman":1},"w":6,"src":9,"exp":"2027년 3월","mo":[3],"l":[]},
+{"id":"seoul","n":"넥스트로컬(서울 청년)","k":"지원금","by":"서울시","amt":"금액은 공고에서 확인","an":"2027년 금액은 아직 확인된 자료가 없어요","d":"서울 청년이 다른 지역의 자원으로 창업하도록 조사비와 사업비를 단계별로 줘요.","st":{"pre":1,"y3":1,"y7":1},"f":["local","tour","agri"],"need":{"youth":1},"seoul":1,"w":6,"src":350,"exp":"2027년 3월","mo":[3],"l":[]},
+{"id":"insure","n":"청년 창업 안심보험","k":"보험","by":"중소벤처기업부","amt":"보험료 60~80% 지원","an":"2027년 신설 추진. 시행일은 아직 안 나왔어요","d":"아프거나 아이를 낳아 쉴 때, 어쩔 수 없이 폐업할 때 보험금을 받는 정책보험이에요.","st":{"y3":"소상공인이어야 해요","y7":"창업 5년 미만 소상공인이어야 해요"},"need":{"youth":1},"w":1,"b27":"300억 원","neu":1,"l":[["보도","https://biz.sbs.co.kr/amp/article/20000345431"],["2027년 예산 발표","https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=86&bcIdx=1073040&parentSeq=1073040"]]}
 ];
 /* 추천 대상은 아니지만 같이 모아 둔 자료 */
 const NOTICE="https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009";
 const MORE=[
-["2027년 창업지원사업 통합공고 원문(제2026-693호)","중소벤처기업부",NOTICE],
+["2027년 창업지원사업 통합공고 원문(제2026-693호)","중소벤처기업부","https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180009"],
 ["2027년 정부 예산 확정 보도자료 PDF","중소벤처기업부","https://www.mss.go.kr/common/board/Download.do?bcIdx=1073040&cbIdx=86&streFileNm=b7b75e4e-ad1f-4969-b4f4-58ba7055447b.pdf"],
-["2027년 창업지원 4조 6,943억 원 발표","아시아경제","https://view.asiae.co.kr/article/2026122311222747010"],
-["2026년 예비창업패키지 공고(2027년 별도 모집은 미정)","기업마당","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119859"],
-["2026년 예비창업패키지 모집공고문 PDF","인천대학교","https://law.inu.ac.kr/bbs/inu/2611/379514/download.do"],
-["2026년 모두의 창업 1차 공고","기업마당","https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120873"],
-["2026년 모두의 창업 2차 공고문 PDF(다른 경로)","가톨릭관동대학교","https://www.cku.ac.kr/bbs/cku_kr/1202/152545/download.do"],
-["2026년 사업별 접수 기간 정리","독스헌트","https://docshunt.ai/guides/startup-integrated-notice"],
+["2027년 창업지원 4조 6,943억 원 발표","아시아경제","https://view.asiae.co.kr/article/2026122311222747010"]
 ];
 
 {
@@ -309,7 +210,7 @@ function judgeRow(e,fs){ /* 통합공고 행: 자동 추출한 조건으로 판�
   if(e.amin){if(A&&A[1]<e.amin)bad(`${e.amin}세부터 돼요`);else if(!A&&!e.amax)ck.push(`${e.amin}세부터 돼요`)}
   if(e.wo&&!S.flags.woman)bad("여성 대표만 돼요");if(e.re&&!S.flags.re&&!e.mx)bad("폐업해 본 분만 돼요");
   if(e.inv&&!S.flags.invest)bad("투자를 받아야 해요");if(e.stu)ck.push("학생이나 연구자 대상인지 확인하세요");
-  if(e.ins)ck.push("이미 입주했거나 참여한 기업만 되는지 확인하세요");if(e.note)ck.push(e.note);if(e.old)ck.push("이번 접수는 끝났을 수 있어요");
+  if(e.ins)ck.push("이미 입주했거나 참여한 기업만 되는지 확인하세요");if(e.note)ck.push(e.note);if(e.old)ck.push("2026년 12월에 공고가 났을 수 있어요. 접수가 남았는지 확인하세요");
   if(e.only&&S.region!=e.only)bad(`${e.only}에 있는 기업만 돼요`);
   if(e.f.length){const h=e.f.filter(f=>fs.includes(f));if(!h.length)bad(`${e.f.map(f=>F[f][0]).join(", ")} 분야만 돼요`);else{s+=4;ok.push("분야");if(e.sub&&!S.idea.includes(e.sub))ck.push(`‘${e.sub}’ 분야가 맞는지 확인하세요`)}}
   if((e.pf||[]).some(f=>fs.includes(f)))s+=1;if(e.wo&&S.flags.woman||e.re&&S.flags.re)s+=3;if(e.k=="사업화")s+=2;if(e.k=="행사네트워크")s-=1;
@@ -333,10 +234,9 @@ function drawMore(fs){
 }
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`};
 const md=x=>{const[a,b]=x.split("-");return`${+a}월 ${+b}일`};
-const w26=p=>p.win?`2026년 접수 ${p.win.map(w=>md(w[0])+"~"+md(w[1])).join(", ")}`:"";
-const when=p=>p.end?`지금 접수 중, <b>${md(p.end.slice(5))} ${p.endt}</b> 마감`:p.exp?`<b>${p.exp}</b>${/공고$/.test(p.exp)?"":" 공고 예정"}${p.win?`<small>${w26(p)}</small>`:""}`:p.always?esc(p.always):p.win?w26(p):"2027년 공고를 기다려야 해요";
+const when=p=>p.end?`지금 접수 중, <b>${md(p.end.slice(5))} ${p.endt}</b> 마감`:p.exp?`<b>${p.exp}</b>${/공고$/.test(p.exp)?"":" 공고 예정"}`:p.always?esc(p.always):"2027년 공고를 기다려야 해요";
 const links=l=>`<div class="lk">${l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`;
-const item=r=>{const p=r.p;return`<article class="it"><div><h3>${p.n}${p.k!="지원금"?`<span class="tag">${p.k}</span>`:""}${p.neu?`<span class="tag">신설</span>`:""}</h3><p class="by">${p.by}${p.b27?`, 2027년 예산 ${p.b27}`:""}</p><p class="d">${p.d}</p><ul class="why">${r.ok.map(t=>`<li class="y">${t}</li>`).join("")}${r.ck.concat(p.ask||[]).map(t=>`<li class="c">${t}</li>`).join("")}</ul></div><div class="side"><p class="amt">${p.amt}</p><small>${p.an}</small><p class="when">${when(p)}${p.wn?`<small>${p.wn}</small>`:""}</p>${links(p.l.concat(p.src!=null?[["2027년 통합공고",NOTICE]]:[]))}${p.src==null?`<small>2027년 통합공고 목록에서는 못 찾은 사업이에요.</small>`:""}</div></article>`};
+const item=r=>{const p=r.p;return`<article class="it"><div><h3>${p.n}${p.k!="지원금"?`<span class="tag">${p.k}</span>`:""}${p.neu?`<span class="tag">신설</span>`:""}</h3><p class="by">${p.by}${p.b27?`, 2027년 예산 ${p.b27}`:""}</p><p class="d">${p.d}</p><ul class="why">${r.ok.map(t=>`<li class="y">${t}</li>`).join("")}${r.ck.concat(p.ask||[]).map(t=>`<li class="c">${t}</li>`).join("")}</ul></div><div class="side"><p class="amt">${p.amt}</p><small>${p.an}</small><p class="when">${when(p)}${p.wn?`<small>${p.wn}</small>`:""}</p>${links(p.l.concat(p.src!=null?[["2027년 통합공고",NOTICE]]:[]))}${p.src==null&&!p.always?`<small>2027년 통합공고 목록에서는 못 찾은 사업이에요.</small>`:""}</div></article>`};
 
 function draw(){
   const fs=fields();
@@ -349,7 +249,7 @@ function draw(){
   const all=P.map(p=>judge(p,fs)).sort((a,b)=>b.s-a.s),good=all.filter(r=>!r.no.length&&!r.ck.length),may=all.filter(r=>!r.no.length&&r.ck.length),no=all.filter(r=>r.no.length).sort((a,b)=>a.no.length-b.no.length);
   last=[...good,...may];
   $("rh").textContent=last.length?`먼저 볼 사업 ${last.length}개`:"지금 조건에 맞는 사업을 못 찾았어요";
-  $("rs").textContent=last.length?`금액과 자격을 따로 확인한 주요 사업이에요. 조건이 맞는 사업 ${good.length}개, 한 가지 더 확인할 사업 ${may.length}개예요.`:"분야나 단계를 바꿔 보세요. 아래 지역 사업도 확인해 보세요.";
+  $("rs").textContent=last.length?`2027년 공고와 발표를 따로 확인한 주요 사업이에요. 조건이 맞는 사업 ${good.length}개, 한 가지 더 확인할 사업 ${may.length}개예요.`:"분야나 단계를 바꿔 보세요. 아래 지역 사업도 확인해 보세요.";
   $("list").innerHTML=(good.length?`<p class="g"><i></i>조건이 맞아요</p>${good.map(item).join("")}`:"")+(may.length?`<p class="g"><i class="m"></i>한 가지 더 확인하세요</p>${may.map(item).join("")}`:"")+`<details><summary>이번에는 안 맞는 사업 ${no.length}개와 이유</summary><ul class="nos">${no.map(r=>`<li><b>${r.p.n}</b> <span>${r.no.join(" / ")}</span></li>`).join("")}</ul></details>`;
   drawMore(fs);
   const t=today(),up=last.map(r=>({n:r.p.n.replace(/\(.*/,""),m:(r.p.mo||[]).find(m=>`2027-${String(m).padStart(2,"0")}-31`>=t)})).filter(x=>x.m).sort((a,b)=>a.m-b.m),ms=[...new Set(up.map(x=>x.m))];
@@ -367,7 +267,7 @@ $("more").addEventListener("click",e=>{const f=e.target.dataset.full;if(f){full[
 $("ex").addEventListener("click",e=>{const i=e.target.dataset.i;if(i)set({idea:EX[i][1],ov:{}})});
 $("form").addEventListener("submit",e=>e.preventDefault());
 $("form").addEventListener("change",e=>{const{name:n,value:v,checked:c}=e.target;if(n=="field")set({ov:{...S.ov,[v]:c}});if(n=="st")set({stage:v});if(n=="ag")set({age:v});if(n=="fl")set({flags:{...S.flags,[v]:c}})});
-$("copy").addEventListener("click",async()=>{const t=`${S.idea}\n\n`+last.map(({p,ck})=>`- ${p.n}: ${p.amt} (${p.an})\n  ${when(p).replace(/<[^>]+>/g,"")}${ck.length?"\n  확인: "+ck.join(" / "):""}\n  ${p.l[0][1]}`).join("\n")+"\n\nOPC Weekly 창업지원사업 찾기\nhttps://opcweekly.github.io/finder/";
+$("copy").addEventListener("click",async()=>{const t=`${S.idea}\n\n`+last.map(({p,ck})=>`- ${p.n}: ${p.amt} (${p.an})\n  ${when(p).replace(/<[^>]+>/g,"")}${ck.length?"\n  확인: "+ck.join(" / "):""}\n  ${p.l[0]?.[1]||NOTICE}`).join("\n")+"\n\nOPC Weekly 창업지원사업 찾기\nhttps://opcweekly.github.io/finder/";
   try{await navigator.clipboard.writeText(t);$("copy").textContent="복사했어요"}catch{$("copy").textContent="복사하지 못했어요"}setTimeout(()=>$("copy").textContent="결과 복사",1800)});
 const hay=p=>[p.n,p.by,p.k,...p.l.map(x=>x[0])].join(" ").toLowerCase();
 let sn=20;
