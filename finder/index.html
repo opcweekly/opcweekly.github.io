@@ -72,7 +72,7 @@ details{margin-top:24px;border-top:1px solid var(--line)}summary{cursor:pointer;
 @media(max-width:760px){.bar p{display:none}.bi{margin-left:auto}}@media(max-width:400px){.logo span{font-size:15px}.bs{padding:0 13px;font-size:15px}.bar .in{gap:6px}}
 .qr{display:grid;gap:14px 40px;border-top:1px solid var(--line);padding:26px 0;width:100%}@media(min-width:860px){.qr{grid-template-columns:230px minmax(0,1fr)}}
 .ql b{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.3;font-weight:800}.ql i{width:30px;height:30px;flex:none;border-radius:50%;background:#F7F4EB;color:#171917;display:grid;place-items:center;font-style:normal;font-size:16px}.ql p{font-size:14px;color:var(--soft);margin:6px 0 0 42px}
-.qr textarea{min-height:104px;font-size:17px}.qr select{max-width:360px}.qr .ex{margin-top:12px}.ex .btn{min-height:44px;background:none}.top .in{gap:32px}
+.qr textarea::placeholder{color:#a5a298;opacity:1}.qr textarea{min-height:104px;font-size:17px}.qr select{max-width:360px}.qr .ex{margin-top:12px}.ex .btn{min-height:44px;background:none}.top .in{gap:32px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .see{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--lime);color:var(--on);font-weight:800;font-size:19px;cursor:pointer;margin-top:4px}
 #res{scroll-margin-top:84px}
@@ -91,8 +91,8 @@ footer{font-size:14px;color:var(--soft)}footer p+p{margin-top:8px}[hidden]{displ
 <section class="band top"><div class="in">
 <header><h1>내 아이디어에 맞는 창업지원사업 찾기</h1><p>아이디어를 적고 지금 상황만 골라 주세요. 신청해 볼 만한 지원사업을 이유와 함께 바로 추려 드려요.</p></header>
 <form id="form">
-<div class="qr"><div class="ql"><label for="idea"><b><i>1</i>사업 아이디어</b></label><p>한두 문장이면 충분해요</p></div><div class="qa"><textarea id="idea" maxlength="1500" placeholder="예: 혼자 사는 직장인에게 남은 식재료로 만들 수 있는 요리를 알려 주는 앱"></textarea>
-<p class="hint" id="exnote">지금은 예시가 들어 있어요. 지우고 내 아이디어를 적어 보세요.</p>
+<div class="qr"><div class="ql"><label for="idea"><b><i>1</i>사업 아이디어</b></label><p>한두 문장이면 충분해요</p></div><div class="qa"><textarea id="idea" maxlength="1500" placeholder="여기에 내 아이디어를 적어 주세요"></textarea>
+<p class="hint" id="exnote"></p>
 <div class="row ex" id="ex"></div></div></div>
 <fieldset class="qr"><legend class="vh">분야</legend><div class="ql" aria-hidden="true"><b><i>2</i>분야</b><p>적은 글을 보고 골라 뒀어요. 다르면 바꾸세요</p></div><div class="qa"><div class="row" id="fields"></div></div></fieldset>
 <fieldset class="qr"><legend class="vh">사업 단계</legend><div class="ql" aria-hidden="true"><b><i>3</i>사업 단계</b><p>사업자등록 뒤 지난 기간</p></div><div class="qa"><div class="row" id="stage"></div></div></fieldset>
@@ -185,6 +185,7 @@ $("stage").innerHTML=Object.entries(ST).map(([k,v])=>chip("radio","st",k,v)).joi
 $("age").innerHTML=Object.entries(AGE).map(([k,v])=>chip("radio","ag",k,v)).join("");
 $("flags").innerHTML=Object.entries(FL).map(([k,v])=>chip("checkbox","fl",k,v)).join("");
 $("ex").innerHTML=EX.map((e,i)=>`<button type="button" class="btn" data-i="${i}">예시: ${e[0]}</button>`).join("");
+const isEx=()=>EX.some(e=>e[1]==S.idea);
 const fields=()=>Object.keys(F).filter(k=>S.ov[k]??F[k][1].test(S.idea));
 
 function judge(p,fs){
@@ -254,7 +255,7 @@ function draw(){
   document.querySelectorAll("[name=ag]").forEach(e=>e.checked=e.value==S.age);
   document.querySelectorAll("[name=fl]").forEach(e=>e.checked=!!S.flags[e.value]);
   $("region").value=S.region;if($("idea").value!==S.idea)$("idea").value=S.idea;
-  $("exnote").hidden=!EX.some(e=>e[1]==S.idea);
+  $("exnote").textContent=isEx()?"지금은 예시예요. 칸을 누르면 지워져요.":"적는 대로 분야와 결과가 바뀌어요.";
   const all=P.map(p=>judge(p,fs)).sort((a,b)=>b.s-a.s),good=all.filter(r=>!r.no.length&&!r.ck.length),may=all.filter(r=>!r.no.length&&r.ck.length),no=all.filter(r=>r.no.length).sort((a,b)=>a.no.length-b.no.length);
   last=[...good,...may];
   $("rh").textContent=last.length?`먼저 볼 지원사업 ${last.length}개`:"지금 조건에 맞는 지원사업을 못 찾았어요";
@@ -270,6 +271,7 @@ function draw(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)}
 let ctl;const set=o=>{S={...S,...o};ctl?.abort();$("ans").textContent="";$("ask").disabled=false;$("ask").textContent="내 아이디어로 물어보기";draw();save()};
+$("idea").addEventListener("focus",()=>{if(isEx())set({idea:""})});
 $("idea").addEventListener("input",e=>set({idea:e.target.value}));
 $("region").addEventListener("change",e=>{full={};set({region:e.target.value,city:""})});
 $("more").addEventListener("change",e=>{if(e.target.id=="city")set({city:e.target.value})});
