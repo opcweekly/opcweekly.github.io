@@ -69,7 +69,8 @@ details{margin-top:24px;border-top:1px solid var(--line)}summary{cursor:pointer;
 .src{background:var(--no)}#find{width:100%;max-width:420px;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin:16px 0}
 .sr{display:grid;gap:2px 24px;border-top:1px solid var(--line);padding:10px 0}@media(min-width:760px){.sr{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}.sr .lk{margin:0}.sr .lk a{padding:4px 0}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:18px;font-weight:800;font-size:17px;text-decoration:none}.logo i{width:28px;height:28px;border-radius:8px;background:var(--lime);color:var(--on);display:grid;place-items:center;font-style:normal;font-size:10px}
-.nl{background:#171917;color:#F7F4EB;border:1px solid #363a35;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.nl>div{flex:1 1 320px}.nl h2{font-size:22px}.nl p{color:#b9b6ac;margin-top:8px;max-width:40em}.nl a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--lime);color:var(--on);font-weight:800;text-decoration:none}
+.nl{background:#171917;color:#F7F4EB;border:1px solid #363a35;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.nl>div:first-child{flex:1 1 440px}.nl h2{font-size:22px}.nl p{color:#b9b6ac;margin-top:8px;max-width:40em}.nl{margin-top:28px}.nb{display:flex;flex-wrap:wrap;gap:10px}.nl a.o{background:none;color:#F7F4EB;border:1.5px solid #5a5f58}.cn{margin-top:18px}.cn a{font-weight:700}
+.nl a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--lime);color:var(--on);font-weight:800;text-decoration:none}
 footer{font-size:14px;color:var(--soft)}footer p+p{margin-top:8px}[hidden]{display:none!important}
 </style>
 </head>
@@ -96,10 +97,11 @@ footer{font-size:14px;color:var(--soft)}footer p+p{margin-top:8px}[hidden]{displ
 <section class="band"><div class="in">
 <div class="sum"><div><h2 id="rh" aria-live="polite"></h2><p id="rs"></p></div><button class="btn" id="copy" type="button">결과 복사</button></div>
 <div class="ai" id="ai" hidden><div><h3>어디부터 낼지 AI에게 물어보기</h3><p>위에서 추린 사업 안에서만 우선순위와 신청서 방향을 잡아 줘요.</p></div><button class="btn" id="ask" type="button">내 아이디어로 물어보기</button><div id="ans" aria-live="polite"></div></div>
-<div id="list"></div><div id="more"></div>
+<div id="list"></div>
+<aside class="nl"><div><h2 id="nh"></h2><p id="np"></p></div><div class="nb"><a href="https://opcweekly.github.io/#join" target="_blank" rel="noopener">메일로 공고 소식 받기</a><a class="o" href="https://www.instagram.com/opcweekly/" target="_blank" rel="noopener">인스타그램 팔로우</a></div></aside>
+<div id="more"></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="in"><aside class="nl"><div><h2>혼자 창업을 준비하고 있다면</h2><p>1인 창업 소식과 지원사업 마감 일정을 모아 매주 월요일 아침 메일로 보내 드려요. 이 페이지를 만든 무료 뉴스레터, OPC Weekly예요.</p></div><a href="https://opcweekly.github.io/#join" target="_blank" rel="noopener">무료로 구독하기</a></aside></div></section>
-<section class="band" style="padding-top:0"><div class="in"><h2>2027년 공고가 나오는 달</h2><p style="color:var(--soft);margin-top:6px">통합공고에 적힌 예정 월이에요. 접수 시작일과 마감일은 사업별 공고에서 확인하세요.</p><div class="cal" id="cal"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>2027년 공고가 나오는 달</h2><p style="color:var(--soft);margin-top:6px">통합공고에 적힌 예정 월이에요. 접수 시작일과 마감일은 사업별 공고에서 확인하세요.</p><div class="cal" id="cal"></div><p class="cn">공고가 나왔는지 매번 확인하기 번거롭다면 소식을 받아 보세요. 새로 나온 주요 모집 공고를 <a href="https://opcweekly.github.io/#join" target="_blank" rel="noopener">월요일 메일</a>로 보내 드리고, <a href="https://www.instagram.com/opcweekly/" target="_blank" rel="noopener">인스타그램</a>에서도 소식을 전해요.</p></div></section>
 <section class="band src"><div class="in"><h2>전체 사업과 공고 원문</h2><p style="margin-top:6px" id="srcn"></p>
 <input id="find" type="search" aria-label="사업 이름으로 찾기" placeholder="예: 임차료, 웹툰, 김해시"><div id="src"></div></div></section>
 </main>
@@ -350,6 +352,9 @@ function draw(){
   $("rs").textContent=last.length?`금액과 자격을 따로 확인한 주요 사업이에요. 조건이 맞는 사업 ${good.length}개, 한 가지 더 확인할 사업 ${may.length}개예요.`:"분야나 단계를 바꿔 보세요. 아래 지역 사업도 확인해 보세요.";
   $("list").innerHTML=(good.length?`<p class="g"><i></i>조건이 맞아요</p>${good.map(item).join("")}`:"")+(may.length?`<p class="g"><i class="m"></i>한 가지 더 확인하세요</p>${may.map(item).join("")}`:"")+`<details><summary>이번에는 안 맞는 사업 ${no.length}개와 이유</summary><ul class="nos">${no.map(r=>`<li><b>${r.p.n}</b> <span>${r.no.join(" / ")}</span></li>`).join("")}</ul></details>`;
   drawMore(fs);
+  const t=today(),up=last.map(r=>({n:r.p.n.replace(/\(.*/,""),m:(r.p.mo||[]).find(m=>`2027-${String(m).padStart(2,"0")}-31`>=t)})).filter(x=>x.m).sort((a,b)=>a.m-b.m),ms=[...new Set(up.map(x=>x.m))];
+  $("nh").textContent=ms.length?`${ms.slice(0,3).join("월, ")}월에 나올 공고, 메일로 알려 드릴게요`:"새 모집 공고, 메일로 알려 드릴게요";
+  $("np").textContent=(ms.length?`추린 사업 중 ${ms.slice(0,3).map(m=>`${m}월에는 ${up.filter(x=>x.m==m).slice(0,2).map(x=>x.n).join(", ")}`).join(", ")} 공고가 나올 예정이에요. `:"")+"주요 창업지원사업 모집 공고가 나오면 매주 월요일 아침 무료 뉴스레터 OPC Weekly에 담아 보내 드려요.";
   const c=[...last.map(r=>({n:r.p.n,m:r.p.mo})),...near.map(r=>({n:r.e.n,m:r.e.mo}))].filter(x=>x.m).sort((a,b)=>a.m[0]-b.m[0]);
   $("cal").innerHTML=c.length?`<div class="cr" style="border:0;min-height:0"><span></span><div class="tr t">${[...Array(12)].map((_,i)=>`<span>${i+1}<em>월</em></span>`).join("")}</div></div>`+c.map(({n,m})=>`<div class="cr"><b>${esc(n)}</b><div class="tr" role="img" aria-label="${m.join(", ")}월">${m.map(x=>`<u style="left:calc(${(x-1)/12*100}% + 2px);width:calc(${100/12}% - 4px)"></u>`).join("")}</div></div>`).join(""):"<p>공고 월이 확인된 사업이 없어요.</p>";
 }
